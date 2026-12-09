@@ -387,7 +387,7 @@ namespace AdventOfCode2026.Task06
                 var transposeOverDiagonal = new (int, int)[4];
                 for (int j = 0; j < 4; j++)
                 {
-                    transposeOverDiagonal[j] = (arrayOfElements[i].Item2, arrayOfElements[i].Item1);
+                    transposeOverDiagonal[j] = (arrayOfElements[j].Item2, arrayOfElements[j].Item1);
                 }
                 (isDeltaSame, deltaY, deltaX) = VerifyThreeElements(transposeOverDiagonal, controlElements);
                 if (isDeltaSame)
@@ -400,7 +400,7 @@ namespace AdventOfCode2026.Task06
                 var transposeOverOtherDiagonal = new (int, int)[4];
                 for (int j = 0; j < 4; j++)
                 {
-                    transposeOverOtherDiagonal[j] = (n - arrayOfElements[i].Item2 - 1, n - arrayOfElements[i].Item1 - 1);
+                    transposeOverOtherDiagonal[j] = (n - arrayOfElements[j].Item2 - 1, n - arrayOfElements[j].Item1 - 1);
                 }
                 (isDeltaSame, deltaY, deltaX) = VerifyThreeElements(transposeOverOtherDiagonal, controlElements);
                 if (isDeltaSame)
@@ -414,7 +414,7 @@ namespace AdventOfCode2026.Task06
                 var flipHorizontal = new (int, int)[4];
                 for (int j = 0; j < 4; j++)
                 {
-                    flipHorizontal[j] = (arrayOfElements[i].Item1, n - arrayOfElements[i].Item2 - 1);
+                    flipHorizontal[j] = (arrayOfElements[j].Item1, n - arrayOfElements[j].Item2 - 1);
                 }
                 (isDeltaSame, deltaY, deltaX) = VerifyThreeElements(flipHorizontal, controlElements);
                 if (isDeltaSame)
@@ -427,7 +427,7 @@ namespace AdventOfCode2026.Task06
                 var flipVertical = new (int, int)[4];
                 for (int j = 0; j < 4; j++)
                 {
-                    flipVertical[j] = (n - arrayOfElements[i].Item1 - 1, arrayOfElements[i].Item1);
+                    flipVertical[j] = (n - arrayOfElements[j].Item1 - 1, arrayOfElements[j].Item1);
                 }
                 (isDeltaSame, deltaY, deltaX) = VerifyThreeElements(flipVertical, controlElements);
                 if (isDeltaSame)
